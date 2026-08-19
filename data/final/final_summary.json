@@ -1,0 +1,90 @@
+{
+  "project": "Reproducible SOI Microring Resonator",
+  "author": "Ayda Lotfi Hayaei",
+  "release": "v1.0-portfolio",
+  "release_year": 2026,
+  "scope": "Convergence-validated Ansys Lumerical MODE/varFDTD model with Python/lumapi automation; not a 3D-FDTD validation.",
+  "geometry": {
+    "platform": "SOI",
+    "waveguide_width_nm": 400.0,
+    "waveguide_height_nm": 180.0,
+    "ring_centerline_radius_um": 10.0,
+    "ring_bus_gap_nm": 200.0,
+    "architecture": "symmetric add-drop microring, Lc=0"
+  },
+  "straight_waveguide_at_1550_nm": {
+    "neff": 1.908883743159187,
+    "group_index": 4.538092401014545,
+    "dispersion_ps_per_nm_km": 387.6445443933716,
+    "neff_sweep_consistency_relative_difference": 3.227583054720975e-06,
+    "group_index_crosscheck_relative_difference": 1.3736999472896907e-05
+  },
+  "bend_characterization_R10_um": {
+    "neff": 1.909102904780559,
+    "TE_fraction": 0.9416383731230329,
+    "power_coupling_to_straight_reference": 0.999646816314529,
+    "outside_edge_E2_norm_max": 3.1541926179580176e-11,
+    "mode_integrity_pass": true
+  },
+  "coupling_prescreen_gap_200_nm": {
+    "delta_neff": 0.054236262104725874,
+    "full_transfer_length_um": 14.289332817655042,
+    "kappa_rad_per_um": 0.10992789844282407,
+    "pair_identification_pass": true,
+    "note": "Straight two-waveguide supermode pre-screen; final gap validated in complete ring."
+  },
+  "final_full_ring": {
+    "solver": "Ansys Lumerical MODE varFDTD",
+    "coupling_mesh_dx_nm": 14.999999999999998,
+    "coupling_mesh_dy_nm": 7.499999999999999,
+    "spectral_points": 4001,
+    "solver_status": "ENDED_BY_AUTOSHUTOFF",
+    "net_flux_balance_median": 0.9975103248453728,
+    "net_flux_balance_max": 1.000149298285724,
+    "resonance_wavelengths_nm": [
+      1514.7689977278467,
+      1522.6011102299763,
+      1530.3438491336021,
+      1538.239676969668,
+      1546.2174046096611,
+      1554.907677356657,
+      1563.4415256583554,
+      1572.1982935097687,
+      1580.689246373471,
+      1588.6937958197493
+    ],
+    "FSR_median_nm": 8.00454944627836,
+    "FSR_mean_nm": 8.213866454655848,
+    "loaded_Q": {
+      "min": 853.056554501309,
+      "max": 4614.471968693928,
+      "median": 2215.3697563902615,
+      "mean": 2536.7840536778995
+    },
+    "extinction_dB": {
+      "min": 10.138470156011618,
+      "max": 19.766330903657256,
+      "median": 11.794661064141314,
+      "mean": 13.286896756757756
+    }
+  },
+  "convergence": {
+    "median_resonance_shift_nm": 0.025876123987131905,
+    "max_resonance_shift_nm": 0.07807672120520692,
+    "FSR_relative_change": 0.006427988465787626,
+    "coarsegrid_Q_relative_change": 0.0877528100807875,
+    "criteria": {
+      "status_autoshutoff_pass": true,
+      "net_flux_balance_pass": true,
+      "fsr_change_pass": true,
+      "median_resonance_shift_pass": true,
+      "coarsegrid_q_change_pass": true
+    },
+    "classification": "FINAL_PORTFOLIO_NUMERICAL_CONVERGENCE_PASS",
+    "criteria_note": "The 1% FSR, 0.15-nm median resonance shift, 20% coarse-grid Q change, and 1.01 net-flux limits are explicit P1 portfolio convergence criteria, not universal Ansys accuracy standards. The final maximum physical simulation time is 170 ps; early shutoff remains 1e-5."
+  },
+  "provenance": {
+    "accepted_reference_project_sha256": "1D84257745CCA6A8A995350CA7E8EE9D66F03B460C2852279DD4C8317B49FFC4",
+    "reference_project_unchanged": true
+  }
+}

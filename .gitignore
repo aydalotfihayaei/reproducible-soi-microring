@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Lumerical large/generated binaries and logs
+*.lms
+*.ldf
+*_p0.log
+
+# Local run outputs
+reproduced_run/
+runs/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,13 @@
+metric,value,unit
+Waveguide cross-section,400 × 180,nm
+Ring radius R,10,µm
+Ring–bus gap,200,nm
+neff @ 1550 nm,1.908883743,—
+group index @ 1550 nm,4.538092401,—
+median FSR,8.004549,nm
+median loaded Q,2215.37,—
+median extinction ratio,11.79,dB
+median net-flux balance,0.997510,—
+FSR refinement change,0.643,%
+median resonance shift,0.025876,nm
+same-grid Q refinement change,8.775,%

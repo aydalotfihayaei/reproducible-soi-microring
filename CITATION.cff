@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite this repository."
+title: "Reproducible SOI Microring Resonator"
+version: "1.0-portfolio"
+authors:
+  - family-names: "Lotfi Hayaei"
+    given-names: "Ayda"
+    orcid: "https://orcid.org/0009-0008-3706-7934"
