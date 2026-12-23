@@ -3,9 +3,9 @@
 **Ansys Lumerical MODE / varFDTD + Python (`lumapi`) automation**
 **Author:** Ayda Lotfi Hayaei
 
-A reproducible computational integrated-photonics project that progresses from a converged SOI strip-waveguide model to dispersion analysis, bend-radius characterization, coupling-gap pre-screening, and a full add-drop microring resonator. The final device model was validated with explicit time-decay and mesh/spectral convergence checks.
+A reproducible computational integrated-photonics project that progresses from a converged SOI strip-waveguide model to dispersion analysis, bend-radius characterization, coupling-gap pre-screening, and a full add-drop microring resonator. The selected V15 simulation met five project-defined checks for termination, flux and numerical refinement.
 
-> **Scope:** this repository reports a convergence-validated **MODE/varFDTD** model. It does **not** claim 3D-FDTD validation.
+> **Scope:** This is a simulation study in **MODE/varFDTD**. Full 3D FDTD and experimental validation remain outside the scope.
 
 ![Final microring spectrum](figures/final_spectrum.png)
 
@@ -13,12 +13,12 @@ A reproducible computational integrated-photonics project that progresses from a
 
 - SOI strip waveguide: **400 nm × 180 nm** silicon core.
 - Fundamental quasi-TE mode characterized over **1500–1600 nm**.
-- At 1550 nm: `neff = 1.908883743`, `ng = 4.538092401`.
+- At 1550 nm (direct effective index and interpolated group index): `neff = 1.908883743`, `ng = 4.538092401`.
 - Native/derived group-index cross-check relative difference: **1.37×10⁻⁵**.
 - Bend-radius characterization with continuation-based mode tracking; selected portfolio design uses **R = 10 µm**.
 - Straight two-waveguide supermode gap sweep from **80–500 nm**, with monotonic decrease of `Δneff` as separation increases.
-- Full symmetric add-drop ring validated at **gap = 200 nm**.
-- Final spectrum: **4001 wavelength samples** with **15 nm × 7.5 nm** coupling-region mesh.
+- Full symmetric add-drop ring evaluated at **gap = 200 nm**.
+- Final spectrum: **4001 frequency-grid samples** with **15 nm × 7.5 nm** coupling-region mesh.
 - Final run ended by **auto-shutoff**, not by the maximum physical-time ceiling.
 - Final median **FSR = 8.00455 nm**.
 - Final median **loaded Q = 2215.37**.
@@ -67,14 +67,18 @@ FSR / loaded-Q / extinction extraction
 
 ## Final numerical results
 
+The analysis uses 10 through-port notches from 1510 to 1590 nm and their 9 adjacent spacings. The Q values are spectral estimates of loaded Q. No notch was identified at exactly 1550 nm.
+
 | Metric | Result |
 |---|---:|
 | Median FSR | **8.00455 nm** |
+| Median FWHM | 0.70639 nm |
 | Mean FSR | 8.21387 nm |
 | Loaded Q, median | **2215.37** |
 | Loaded Q, range | 853–4614 |
 | Extinction ratio, median | **11.79 dB** |
 | Net-flux balance, median | **0.99751** |
+| Net-flux balance, minimum | 0.68306 |
 | Net-flux balance, maximum | **1.00015** |
 
 The final resonance table is in [`data/final/final_resonances.csv`](data/final/final_resonances.csv), and the full net-flux-normalized spectrum is in [`data/final/final_net_flux_spectrum.csv`](data/final/final_net_flux_spectrum.csv).
@@ -92,6 +96,8 @@ The public release keeps the numerical acceptance criteria explicit rather than 
 | Same-grid median-Q change | 8.78% | ≤ 20% | PASS |
 
 These are **project-specific portfolio convergence criteria**, not universal Ansys accuracy standards.
+
+The upper flux limit does not test deficits. Of 3199 central samples, 99 fall below 0.90. The balance is a diagnostic ratio and cannot be interpreted as device efficiency. On the common grid, Q for the sixth notch fell by 45.29% even though the median passed. See [methods](docs/methodology.md) for limitations.
 
 ![Convergence comparison](figures/final_convergence_comparison.png)
 
@@ -113,13 +119,14 @@ The R = 10 µm tracked mode retained strong overlap with the straight reference 
 
 ![Coupling gap](figures/delta_neff_vs_gap.png)
 
-The even/odd supermode splitting decreased monotonically with physical separation. The 200-nm design point was then validated in the complete curved-ring model; the straight-coupler sweep was used only as a pre-screen, not as the final gap proof.
+The even/odd supermode splitting decreased monotonically with physical separation. The 200-nm design point was then evaluated in the complete curved-ring model. The gap sweep supports pre-screening only.
 
 ## Repository structure
 
 ```text
 data/
   final/          final public spectrum, resonances, summary
+  comparison/     V11 baseline and provisional V14 spectra
   intermediate/   curated dispersion, bend and gap datasets
 figures/           publication/portfolio figures
 scripts/           clean reproduction and plotting scripts
@@ -130,9 +137,11 @@ Development diagnostics, failed exploratory runs, local absolute paths, and temp
 
 ## Reproduction
 
-The lightweight figures can be regenerated without Ansys:
+Check the archived spectra and regenerate two plots in runs/plots without Lumerical using Python 3.10+ and the listed dependencies.
 
 ```bash
+python -m pip install -r requirements.txt
+python scripts/check_results.py
 python scripts/plot_results.py
 ```
 
@@ -142,7 +151,7 @@ To reproduce the final electromagnetic model, Ansys Lumerical MODE and its Pytho
 python scripts/run_final_microring.py --output-dir reproduced_run
 ```
 
-The final `.lms` analysis file produced during development is approximately **160 MiB**, so it is intentionally **not committed to normal Git history**. GitHub enforces a 100 MiB single-object limit. The model can be regenerated with the supplied script; alternatively, a binary can be distributed separately via Git LFS or a release asset.
+The final `.lms` analysis file produced during development is approximately **160 MiB**, so it is intentionally **not committed to normal Git history**. GitHub enforces a 100 MiB single-object limit. The runner targets the V15 configuration. Its end-to-end execution has not been independently verified.
 
 ## Software
 
@@ -155,10 +164,10 @@ The final `.lms` analysis file produced during development is approximately **16
 
 ## Scientific limitations
 
-- The final electromagnetic validation in this release is **varFDTD**, not full 3D FDTD.
+- The full-ring solver uses the varFDTD approximation.
 - The reported Q is therefore a varFDTD loaded-Q estimate for the stated model and convergence settings.
 - The project is computational; fabrication and experimental validation are outside the present release.
-- The selected 200-nm gap is a validated design point, **not a claim of global optimality** over all possible ring/coupler geometries.
+- The selected radius and gap are design choices. Global optimality remains untested.
 
 ## License
 

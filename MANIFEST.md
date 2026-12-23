@@ -1,21 +1,24 @@
-# Release manifest
+# SHA-256 checksums
 
-SHA-256 checksums for public files:
+UTF-8 text with LF endings. The manifest excludes itself and generated outputs.
 
+- `.gitattributes` — `d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c`
 - `.gitignore` — `5907d7f4ea532de5488f793bdc707a117c3b3894f6a7a0607c2713ff558302e3`
 - `CITATION.cff` — `ad95dfe5f04f53816f8755a5e23b459168b1ae679dfe761813e78cc030792321`
-- `README.md` — `04ee976f9fee7143256ce5319c6c63fa5148dc2ec5d84bb2b17dd3c93b7265d6`
-- `data/final/final_net_flux_spectrum.csv` — `5715af708447efc558e9f101190e36d30e360ac7d5326c90d03fbabf3f766c9c`
-- `data/final/final_resonances.csv` — `b63e7508a82153fd0c8ed88834a8c49eae00bc28ad1a61bb056b81cbce7a33a1`
-- `data/final/final_summary.json` — `a4766c95314f55254f5913b3b6d2c16d3d93dc3fa4c149fa2e6296f5b9ce1d00`
-- `data/final/key_results.csv` — `ed9d9d0ad1e0e6de99e76663022192e8b5da7310ed4fa67a8c697cada115822d`
-- `data/intermediate/bend_radius_results.csv` — `9bfd87cdd089ba8a93b4ed3bcc87d2d4c7dbb148e7f2fb9b102e22f581ff0a55`
-- `data/intermediate/coupling_gap_results.csv` — `a2ec6b07f443191d20c8b768f2bf8746390d0be0ef8e9d8dfb581dc92baff01f`
-- `data/intermediate/dispersion_vs_wavelength.csv` — `8c4068f53381893f70ae0a51408ddbe06927f482d2ad29b8c4a98ab3a4581b5d`
-- `data/intermediate/group_index_vs_wavelength.csv` — `9c68c8b626cea1964d2200255e217b60831e774fc760b59838faa38e2965fe63`
-- `data/intermediate/neff_vs_wavelength.csv` — `3d7c55c325a789ac1a85f1e85a26bf05df4368db4a648ac25358462701dd846d`
-- `docs/methodology.md` — `9c1b5f450b16ba4275e63aef6603aca363f39a2880b25ed9418225ac9963e9a4`
-- `docs/reproducibility.md` — `690b1ceabfab81d1957bf9ce0472db0f375a1eb67c0465348c4f543571da95c4`
+- `README.md` — `0b4ef1649b702c3bea26c1aec8c113a790b6341876edb7643acc453744341a62`
+- `data/comparison/v11.csv` — `c7953611b0b542264d386b87b12dc3a598ac637cd2ba664121e56a42a221d03a`
+- `data/comparison/v14.csv` — `9327ce06e9784df5695b259acec874cb1db81b0033b1bc9730d7765947358741`
+- `data/final/final_net_flux_spectrum.csv` — `032b31f94bdc63982c2ba9f58f02017acd9a9cf8fac4747c54c2e059a1b81cf1`
+- `data/final/final_resonances.csv` — `79615a0363556d6f64afe9c19d8156b0afd3bee0bb94628fcac9f1d4a4e343fd`
+- `data/final/final_summary.json` — `9829e5b6e780c9c2f5a8170360b691d32fd28b91761c6f9be757713c04937828`
+- `data/final/key_results.csv` — `11b39ec0ad099f50769d85de9ad094201caf59fee68e31ddb4f68beedb33cf95`
+- `data/intermediate/bend_radius_results.csv` — `f0794aba5f6f2116edc10f23598f93f27aabde36a9f1ecd3ab674f36c9a4d297`
+- `data/intermediate/coupling_gap_results.csv` — `193924473bc069c9ebd03484fd439ee3ae5e6c42b43b0bea63e0fdbead62c206`
+- `data/intermediate/dispersion_vs_wavelength.csv` — `c67dc1be5a8a015792d00254d9991fbe0d5a3b58fc3b531c2541c9105fbccddb`
+- `data/intermediate/group_index_vs_wavelength.csv` — `148655d4ae1bf6d6e66b0934b3f477eaf25b47cf70b3ec16665eb907a7c8cd97`
+- `data/intermediate/neff_vs_wavelength.csv` — `7579cf22a20a0d130e52a58bda38d81e9e7c2f7628692c795b5594f430e97534`
+- `docs/methodology.md` — `b0b3c7e4b6a648d8ba874255e35f63ef4ac9124687c005900c3ad1e8548440f5`
+- `docs/reproducibility.md` — `9971fb0ffca4150f9eb1dc9a7ec5cd0300ddbfd807f637a58cc9ba849b15f174`
 - `figures/delta_neff_vs_gap.png` — `c74091ac03a0e643b60daef90a2ead3ba1ef4394d7aa8c9852bd061cb5249145`
 - `figures/dispersion_vs_wavelength.png` — `2a4296411dadd9c94fe7023d4290675b1580298eacb26cbc07d5fcaec1a78af1`
 - `figures/final_convergence_comparison.png` — `6964e253da1a43d8f85e0c9964cc2a467b48ee3d56e8026230bd2ba3841edbc2`
@@ -27,5 +30,6 @@ SHA-256 checksums for public files:
 - `figures/neff_vs_bend_radius.png` — `ed8d4b4e95ad2ababcc6295cc99d25b5624c9e02a9aa5e23efbf520c0b66ac87`
 - `figures/neff_vs_wavelength.png` — `2e259dbc3c5b7eb83ff49e1b43b9fbff791cc5384354ddf14cdc97a29d486ca6`
 - `requirements.txt` — `02a84d1ddbf8b5a49246b3c695663fc255fa868c81e2645a7d967bf6f1fab822`
-- `scripts/plot_results.py` — `0b2c69d76f81e7b1a7859768b4e30833a8a5e113bf952f68d30a45b7588b5676`
-- `scripts/run_final_microring.py` — `efab05f69ded548092e03e19d9700f1999f7a935eb6c02ddee78102e749de95f`
+- `scripts/check_results.py` — `124c5ebc69ec97c46147f6c03a14e35e97991a64ce6ebdfbae2750334de27769`
+- `scripts/plot_results.py` — `1860cfc14a7a0f4dc548d4ee6c563eb528d02794da81256e88a08c0c47c51e50`
+- `scripts/run_final_microring.py` — `e1b9edf423f7bac623565f834f985eac3b5a33b0536f050d96facc1de656718a`

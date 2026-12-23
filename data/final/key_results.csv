@@ -2,8 +2,13 @@ metric,value,unit
 Waveguide cross-section,400 × 180,nm
 Ring radius R,10,µm
 Ring–bus gap,200,nm
-neff @ 1550 nm,1.908883743,—
+direct neff @ 1550 nm,1.908883743,—
 group index @ 1550 nm,4.538092401,—
+sweep interpolated neff @ 1550 nm,1.908877582,—
+median FWHM,0.706391,nm
+analysis band,1510–1590,nm
+resonances,10,count
+minimum net-flux balance,0.683056,—
 median FSR,8.004549,nm
 median loaded Q,2215.37,—
 median extinction ratio,11.79,dB

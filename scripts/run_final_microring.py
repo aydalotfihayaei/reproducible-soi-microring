@@ -10,7 +10,6 @@ from pathlib import Path
 import argparse, csv, json, math, time
 import numpy as np
 import matplotlib.pyplot as plt
-import lumapi
 
 C0 = 299792458.0
 WG_W = 400e-9
@@ -100,7 +99,11 @@ def q_row(x,y,lam):
 
 
 def main(outdir):
-    out=Path(outdir); out.mkdir(parents=True,exist_ok=True)
+    import lumapi
+    out=Path(outdir).resolve()
+    out.mkdir(parents=True,exist_ok=True)
+    if any(out.iterdir()):
+        raise FileExistsError("Choose an empty output directory to preserve previous runs.")
     with lumapi.MODE(hide=True) as m:
         add_rect(m,"substrate_SiO2",0,34e-6,0,34e-6,-2e-6,4e-6,SIO2)
         inner=R-WG_W/2; outer=R+WG_W/2; bus_y=R+WG_W+GAP
@@ -138,6 +141,8 @@ def main(outdir):
             m.getresult("expansion_bottom","expansion for drop_left"),m.getresult("expansion_bottom","expansion for leak_right")]
     wl,pin=dataset_power(ds[0]); w2,pth=dataset_power(ds[1]); w3,pdl=dataset_power(ds[2]); w4,plr=dataset_power(ds[3])
     pth=interp(w2,pth,wl); pdl=interp(w3,pdl,wl); plr=interp(w4,plr,wl)
+    if not np.all(np.isfinite(pin)) or np.any(np.abs(pin)<1e-30):
+        raise ValueError("Invalid net input power")
     through=pth/pin; drop=-pdl/pin; leak=plr/pin; total=through+drop+leak
     with open(out/'final_net_flux_spectrum.csv','w',newline='') as f:
         w=csv.writer(f); w.writerow(['wavelength_nm','through_net_flux_normalized','drop_net_flux_normalized','leak_net_flux_normalized','total_out_over_net_input'])
@@ -151,7 +156,7 @@ def main(outdir):
              'net_flux_median':float(np.median(total[(wl>=1510)&(wl<=1590)])),'net_flux_max':float(np.max(total[(wl>=1510)&(wl<=1590)]))}
     (out/'summary.json').write_text(json.dumps(summary,indent=2))
     fig,ax=plt.subplots(figsize=(9,5.4)); ax.plot(wl,through,label='Through'); ax.plot(wl,drop,label='Drop'); ax.plot(wl,leak,label='Port-4 leakage')
-    ax.set_xlabel('Wavelength (nm)'); ax.set_ylabel('Power / measured net input'); ax.grid(True); ax.legend(); fig.tight_layout(); fig.savefig(out/'spectrum.png',dpi=250,bbox_inches='tight'); plt.close(fig)
+    ax.set_xlabel('Wavelength (nm)'); ax.set_ylabel('Power / simulated net input'); ax.grid(True); ax.legend(); fig.tight_layout(); fig.savefig(out/'spectrum.png',dpi=250,bbox_inches='tight'); plt.close(fig)
     print(json.dumps(summary,indent=2))
 
 if __name__=='__main__':

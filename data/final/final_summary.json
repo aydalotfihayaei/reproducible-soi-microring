@@ -3,7 +3,7 @@
   "author": "Ayda Lotfi Hayaei",
   "release": "v1.0-portfolio",
   "release_year": 2026,
-  "scope": "Convergence-validated Ansys Lumerical MODE/varFDTD model with Python/lumapi automation; not a 3D-FDTD validation.",
+  "scope": "Selected V15 MODE varFDTD simulation. Five internal criteria met. Individual resonance convergence remains unresolved.",
   "geometry": {
     "platform": "SOI",
     "waveguide_width_nm": 400.0,
@@ -17,21 +17,25 @@
     "group_index": 4.538092401014545,
     "dispersion_ps_per_nm_km": 387.6445443933716,
     "neff_sweep_consistency_relative_difference": 3.227583054720975e-06,
-    "group_index_crosscheck_relative_difference": 1.3736999472896907e-05
+    "group_index_crosscheck_relative_difference": 1.3736999472896907e-05,
+    "neff_source": "direct FDE anchor",
+    "neff_sweep_interpolated": 1.9088775820783643,
+    "group_index_source": "interpolated native frequency sweep"
   },
   "bend_characterization_R10_um": {
     "neff": 1.909102904780559,
     "TE_fraction": 0.9416383731230329,
     "power_coupling_to_straight_reference": 0.999646816314529,
     "outside_edge_E2_norm_max": 3.1541926179580176e-11,
-    "mode_integrity_pass": true
+    "mode_integrity_pass": true,
+    "stage": "coarse screening, 4 um span"
   },
   "coupling_prescreen_gap_200_nm": {
     "delta_neff": 0.054236262104725874,
     "full_transfer_length_um": 14.289332817655042,
     "kappa_rad_per_um": 0.10992789844282407,
     "pair_identification_pass": true,
-    "note": "Straight two-waveguide supermode pre-screen; final gap validated in complete ring."
+    "note": "Straight-guide proxy. Selected gap evaluated in the ring."
   },
   "final_full_ring": {
     "solver": "Ansys Lumerical MODE varFDTD",
@@ -66,7 +70,19 @@
       "max": 19.766330903657256,
       "median": 11.794661064141314,
       "mean": 13.286896756757756
-    }
+    },
+    "FWHM_median_nm": 0.7063908052582519,
+    "net_flux_balance_min": 0.6830563777878832,
+    "analysis_band_nm": [
+      1510,
+      1590
+    ],
+    "central_samples": 3199,
+    "samples_below_0_90": 99,
+    "samples_below_0_95": 242,
+    "simulated_time_ps": 152.773,
+    "simulation_ceiling_ps": 170,
+    "version": "V15"
   },
   "convergence": {
     "median_resonance_shift_nm": 0.025876123987131905,
@@ -81,10 +97,12 @@
       "coarsegrid_q_change_pass": true
     },
     "classification": "FINAL_PORTFOLIO_NUMERICAL_CONVERGENCE_PASS",
-    "criteria_note": "The 1% FSR, 0.15-nm median resonance shift, 20% coarse-grid Q change, and 1.01 net-flux limits are explicit P1 portfolio convergence criteria, not universal Ansys accuracy standards. The final maximum physical simulation time is 170 ps; early shutoff remains 1e-5."
+    "criteria_note": "The 1% FSR, 0.15-nm median resonance shift, 20% coarse-grid Q change, and 1.01 net-flux limits are explicit P1 portfolio convergence criteria, not universal Ansys accuracy standards. The final maximum physical simulation time is 170 ps; early shutoff remains 1e-5.",
+    "scope": "FSR and shifts use native grids. Only Q is compared on a common grid. The flux criterion checks the upper bound."
   },
   "provenance": {
     "accepted_reference_project_sha256": "1D84257745CCA6A8A995350CA7E8EE9D66F03B460C2852279DD4C8317B49FFC4",
-    "reference_project_unchanged": true
+    "reference_project_unchanged": true,
+    "reference_scope": "Straight-waveguide baseline, distinct from final ring binary"
   }
 }

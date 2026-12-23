@@ -1,44 +1,9 @@
-# Reproducibility
+# Reproducing the numerical analysis
 
-## Requirements
+From the repository root in an isolated Python environment, run the three commands in the README. The offline check uses the same notch extractor as the model runner. It compares all 60 V15 resonance entries, checks port sums in three spectra, reproduces four numerical criteria and verifies the listed file hashes. The historical termination status comes from the original run log. The stored spectra do not contain the time history needed to determine it.
 
-The post-processing path requires only Python, NumPy, pandas, and Matplotlib. Re-running the electromagnetic model additionally requires **Ansys Lumerical MODE** and the Lumerical Python API (`lumapi`).
+The plot script writes the V15 port spectrum and group-index plot into runs/plots. The other eight figures are archived illustrations. The original signed bend-loss data are in data/intermediate. The near-zero plateau in the logarithmic plot is a display floor.
 
-Ansys distributes `lumapi.py` with Lumerical. When using an external Python environment, add the Lumerical `api/python` directory to `PYTHONPATH` or otherwise make it importable before running the simulation script.
+## Optional model build
 
-## Lightweight reproduction
-
-From the repository root:
-
-```bash
-python -m pip install -r requirements.txt
-python scripts/plot_results.py
-```
-
-This recreates public plots from the committed CSV/JSON results without requiring a Lumerical license.
-
-## Electromagnetic reproduction
-
-Inside the Lumerical CAD Python editor, or from an external Python environment configured for `lumapi`:
-
-```bash
-python scripts/run_final_microring.py --output-dir reproduced_run
-```
-
-The script rebuilds the public final geometry from parameters rather than loading a private local project path.
-
-### Expected computational cost
-
-The original refined full-ring run was computationally expensive (several hours on the compute workstation used for the final run). Runtime is hardware-, license-, resource-configuration-, and software-version-dependent; the repository does not promise a fixed runtime.
-
-## Large binary model
-
-The original final `.lms` analysis file is intentionally excluded from normal Git history because it is about 160 MiB. GitHub rejects Git objects larger than 100 MiB in normal repositories. If binary distribution is needed, use Git LFS or a separate release asset. The public Python runner is the preferred reproducibility path.
-
-## Provenance
-
-The accepted internal baseline project was SHA-256 checked during the automated workflow. The final release summary retains only the hash, not the developer's local filesystem paths.
-
-## Version scope
-
-The development workflow used an Ansys Lumerical MODE installation compatible with the `lumapi` calls in the included runner. Minor property names may differ across future Lumerical releases; consult the corresponding Ansys Python API and varFDTD documentation if adapting the code.
+A licensed Lumerical MODE installation with an importable lumapi module is required for scripts/run_final_microring.py. Use a fresh empty output directory. The script constructs the ring and writes a model, spectrum, resonance table, plot and run summary. The run summary is a subset of the curated JSON. This single run cannot reproduce a refinement comparison by itself. Compare to the archived V11 data separately. Software versions, resources and settings can affect the result. The public runner was checked offline only. The original model and machine-specific logs are outside this repository.

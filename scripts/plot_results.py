@@ -5,8 +5,8 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-FIG = ROOT / "figures"
-FIG.mkdir(exist_ok=True)
+FIG = ROOT / "runs" / "plots"
+FIG.mkdir(parents=True,exist_ok=True)
 
 sp = pd.read_csv(DATA / "final" / "final_net_flux_spectrum.csv")
 fig, ax = plt.subplots(figsize=(9.0, 5.4))
@@ -14,7 +14,7 @@ ax.plot(sp["wavelength_nm"], sp["through_net_flux_normalized"], label="Through")
 ax.plot(sp["wavelength_nm"], sp["drop_net_flux_normalized"], label="Drop")
 ax.plot(sp["wavelength_nm"], sp["leak_net_flux_normalized"], label="Port-4 leakage")
 ax.set_xlabel("Wavelength (nm)")
-ax.set_ylabel("Power / measured net input")
+ax.set_ylabel("Power / simulated net input")
 ax.set_title("SOI add-drop microring — final net-flux-normalized spectrum")
 ax.grid(True)
 ax.legend()
